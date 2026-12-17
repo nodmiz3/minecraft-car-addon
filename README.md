@@ -21,7 +21,7 @@ Craft these items at a crafting table:
 
 ## Installation
 
-Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.21.100 or newer.
+Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. The add-on list shows a Behavior Pack and a Resource Pack; both are required. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.21.100 or newer.
 
 ## Items
 
