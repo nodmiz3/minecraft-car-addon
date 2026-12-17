@@ -10,6 +10,7 @@ Bedrock Edition add-on containing a drivable car, individually registered car ke
 - The car remover item deletes the targeted car and is not consumed.
 - Locking, unlocking, and removal have sound and particle effects.
 - The car has a turquoise body, pale trim, large windows, and black wheels.
+- The car model is enlarged by 35% for better visibility.
 
 ## Crafting recipes
 
