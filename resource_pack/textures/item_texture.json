@@ -1,0 +1,10 @@
+{
+    "texture_data": {
+        "car_key": {
+            "textures": "textures/items/car_key"
+        },
+        "car_remover": {
+            "textures": "textures/items/car_remover"
+        }
+    }
+}

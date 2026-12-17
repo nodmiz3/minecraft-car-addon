@@ -1,0 +1,12 @@
+entity.myname:jjj.name=車
+item.spawn_egg.entity.myname:jjj.name=車のスポーンエッグ
+item.myname:car_key.name=車の鍵
+item.myname:car_remover.name=車撤去アイテム
+message.car_key.registered=鍵を登録して車を施錠しました。
+message.car_key.wrong_key=この車の鍵ではありません。
+message.car_key.state_error=車の施錠状態を読み取れませんでした。
+message.car_key.inventory_missing=インベントリを確認できませんでした。
+message.car_key.locked=車を施錠しました。
+message.car_key.unlocked=車を解錠しました。
+message.car_remover.removed=車を撤去しました。
+action.hint.exit.myname:jjj=スニークまたはジャンプまたはまたはで降りる

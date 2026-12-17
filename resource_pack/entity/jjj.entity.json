@@ -1,0 +1,30 @@
+{
+	"format_version": "1.19.0",
+	"minecraft:client_entity": {
+		"description": {
+			"identifier": "myname:jjj",
+			"materials": {
+				"default": "entity_alphatest"
+			},
+			"textures": {
+				"default": "textures/entity/jjj"
+			},
+			"geometry": {
+				"default": "geometry.jjj"
+			},
+			"render_controllers": ["controller.render.default"],
+			"animations": {
+				"drive": "animation.jjj.drive"
+			},
+			"scripts": {
+				"initialize": ["variable.steering = 0;"],
+				"pre_animation": ["query.has_rider ? (variable.steering = Math.lerp(variable.steering, query.yaw_speed, 0.15));"],
+				"animate": ["drive"]
+			},
+			"spawn_egg": {
+				"base_color": "#e4367d",
+				"overlay_color": "#af6614"
+			}
+		}
+	}
+}

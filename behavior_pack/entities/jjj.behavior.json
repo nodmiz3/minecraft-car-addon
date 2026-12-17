@@ -1,0 +1,102 @@
+{
+    "format_version": "1.20.0",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "myname:jjj",
+            "is_spawnable": true,
+            "is_summonable": true,
+            "is_experimental": false,
+            "properties": {
+                "myname:locked": {
+                    "type": "bool",
+                    "default": false,
+                    "client_sync": true
+                }
+            }
+        },
+		"loot": "loot_tables/entities/jjj.json",
+        "components": {
+            "minecraft:nameable": {
+                "allow_name_tag": true
+            },
+            "minecraft:physics": {
+                "has_gravity": true,
+                "has_collision": true
+            },
+            "minecraft:health": {
+                "value": 100,
+                "max": 100
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:pushable": {
+                "is_pushable": false
+            },
+            "minecraft:push_through": {
+                "value": 1
+            },
+            "minecraft:movement": {
+                "value": 0.3
+            },
+            "minecraft:collision_box": {
+                "height": 1.8,
+                "width": 2.5
+            },
+
+            "minecraft:movement.basic": {},
+            "minecraft:navigation.generic": {},
+            "minecraft:input_ground_controlled": {},
+
+            "minecraft:variable_max_auto_step": {
+                "base_value": 1.2,
+                "controlled_value": 1.2
+            }
+        },
+        "component_groups": {
+            "myname:unlocked": {
+                "minecraft:rideable": {
+                    "seat_count": 2,
+                    "controlling_seat": 0,
+                    "family_types": ["player"],
+                    "seats": [
+                        {
+                            "position": [0, 0.6, 0]
+                        },
+                        {
+                            "position": [0, 0.6, -1]
+                        }
+                    ]
+                }
+            }
+        },
+        "events": {
+            "minecraft:entity_spawned": {
+                "add": {
+                    "component_groups": ["myname:unlocked"]
+                }
+            },
+            "myname:lock_vehicle": {
+                "remove": {
+                    "component_groups": ["myname:unlocked"]
+                },
+                "set_property": {
+                    "myname:locked": true
+                }
+            },
+            "myname:unlock_vehicle": {
+                "add": {
+                    "component_groups": ["myname:unlocked"]
+                },
+                "set_property": {
+                    "myname:locked": false
+                }
+            }
+        }
+    }
+}

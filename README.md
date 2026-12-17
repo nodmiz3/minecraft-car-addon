@@ -1,0 +1,22 @@
+# Minecraft Car Add-on
+
+Bedrock Edition add-on containing a drivable car, individually registered car keys, and a car remover item.
+
+## Features
+
+- Cars spawn unlocked.
+- The first car key used on a car is registered to it and locks it. Only that key can subsequently lock or unlock that car.
+- Cars ignore damage.
+- The car remover item deletes the targeted car and is not consumed.
+- Locking, unlocking, and removal have sound and particle effects.
+
+## Installation
+
+Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.21.100 or newer.
+
+## Items
+
+```text
+/give @s myname:car_key
+/give @s myname:car_remover
+```
