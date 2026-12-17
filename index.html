@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Minecraft Bedrock向けの車アドオン。専用キーで施錠・解錠し、車撤去アイテムで車を片付けられます。">
+  <title>Minecraft Car Add-on</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101820;
+      --panel: #182531;
+      --panel-light: #203342;
+      --text: #f2f6f8;
+      --muted: #a9bac5;
+      --accent: #ffcb62;
+      --cyan: #66d9d0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% 4%, #203a47 0, transparent 38rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", "Yu Gothic UI", sans-serif;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 0;
+    }
+
+    .brand {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 40px;
+      height: 40px;
+      place-items: center;
+      border: 1px solid #ffffff24;
+      border-radius: 12px;
+      background: var(--panel-light);
+      color: var(--accent);
+    }
+
+    .brand-mark svg { width: 24px; height: 24px; }
+
+    .repo-link {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .repo-link:hover { color: var(--text); }
+
+    .hero {
+      display: grid;
+      min-height: 440px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 42px;
+      padding: 46px 0 64px;
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 14px 0;
+      font-size: clamp(2.5rem, 6vw, 4.7rem);
+      line-height: 1.08;
+      letter-spacing: -.045em;
+    }
+
+    .lead {
+      max-width: 580px;
+      color: var(--muted);
+      font-size: 1.13rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 20px;
+      border: 1px solid #ffffff2a;
+      border-radius: 12px;
+      background: var(--panel);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, background .18s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #17212a;
+    }
+
+    .button-primary:hover { background: #ffda8b; }
+
+    .version {
+      margin-top: 13px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .hero-art {
+      position: relative;
+      display: grid;
+      min-height: 300px;
+      overflow: hidden;
+      place-items: center;
+      border: 1px solid #ffffff17;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #203543, #14212c 72%);
+      box-shadow: 0 28px 80px #0005;
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      position: absolute;
+      width: 210px;
+      height: 210px;
+      border: 1px solid #ffffff14;
+      border-radius: 50%;
+      content: "";
+    }
+
+    .hero-art::after { width: 280px; height: 280px; }
+
+    .hero-car {
+      z-index: 1;
+      width: min(82%, 350px);
+      filter: drop-shadow(0 18px 22px #0007);
+    }
+
+    section { padding: 28px 0 48px; }
+
+    h2 {
+      margin: 0 0 22px;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      letter-spacing: -.025em;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      min-height: 160px;
+      padding: 20px;
+      border: 1px solid #ffffff13;
+      border-radius: 16px;
+      background: #182531c9;
+    }
+
+    .card-icon {
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.45rem;
+    }
+
+    .card h3 { margin: 0 0 5px; font-size: 1.05rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .92rem; }
+
+    .install {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .install-panel {
+      padding: 22px;
+      border: 1px solid #ffffff13;
+      border-radius: 16px;
+      background: var(--panel);
+    }
+
+    .install-panel h3 { margin: 0 0 8px; }
+    .install-panel p { margin: 0; color: var(--muted); }
+    .install-panel p code {
+      display: inline;
+      margin: 0;
+      padding: 2px 6px;
+    }
+
+    code {
+      display: block;
+      margin-top: 9px;
+      padding: 10px 12px;
+      overflow-x: auto;
+      border-radius: 8px;
+      background: #0c131a;
+      color: var(--cyan);
+      font: .9rem/1.5 Consolas, monospace;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 0 38px;
+      border-top: 1px solid #ffffff18;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    footer a { color: var(--text); text-decoration: none; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 38px; }
+      .hero-art { min-height: 240px; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .install { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 460px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      .repo-link { font-size: .86rem; }
+      .features { grid-template-columns: 1fr; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./" aria-label="Minecraft Car Add-on ホーム">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 14.5 5.5 10h13l1.5 4.5v4H4v-4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="m7 10 1.5-3h7l1.5 3M7 18.5v2m10-2v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="7.5" cy="15.5" r="1" fill="currentColor"/>
+            <circle cx="16.5" cy="15.5" r="1" fill="currentColor"/>
+          </svg>
+        </span>
+        <span>Minecraft Car Add-on</span>
+      </a>
+      <a class="repo-link" href="https://github.com/nodmiz3/minecraft-car-addon">GitHub リポジトリ ↗</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">Bedrock Edition Add-on</div>
+          <h1 id="hero-title">自分の車で、<br>世界を走ろう。</h1>
+          <p class="lead">乗れる車に専用キーと撤去アイテムを追加。キーの操作にはサウンドとパーティクルの演出も。</p>
+          <div class="actions">
+            <a class="button button-primary" href="https://github.com/nodmiz3/minecraft-car-addon/releases/latest/download/car-addon.mcaddon" download>
+              <span aria-hidden="true">↓</span> アドオンをダウンロード
+            </a>
+            <a class="button" href="https://github.com/nodmiz3/minecraft-car-addon/releases">リリース一覧</a>
+          </div>
+          <p class="version">Minecraft Bedrock 1.21.100 以上</p>
+        </div>
+
+        <div class="hero-art" aria-label="車アドオンのイメージ">
+          <svg class="hero-car" viewBox="0 0 360 220" role="img" aria-label="車のイラスト">
+            <defs>
+              <linearGradient id="body" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#65d9d0"/>
+                <stop offset="1" stop-color="#3d91a2"/>
+              </linearGradient>
+              <linearGradient id="glass" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#d8f6f1"/>
+                <stop offset="1" stop-color="#79b8c2"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="180" cy="181" rx="136" ry="15" fill="#071017" opacity=".6"/>
+            <path d="M49 138 61 108q6-15 24-19l47-10 34-40q8-10 23-10h48q14 0 23 12l31 42 27 9q18 6 22 23l7 23v24H49Z" fill="url(#body)" stroke="#d7fbf4" stroke-width="4" stroke-linejoin="round"/>
+            <path d="m141 83 29-34q5-6 14-6h48q8 0 14 8l25 34Z" fill="url(#glass)" stroke="#183640" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M207 45v40" stroke="#183640" stroke-width="4"/>
+            <path d="M65 120h25m202 0h25" stroke="#ffcb62" stroke-width="7" stroke-linecap="round"/>
+            <path d="M52 146h324" stroke="#19343e" stroke-width="4"/>
+            <circle cx="115" cy="157" r="28" fill="#101820" stroke="#d9e8e8" stroke-width="5"/>
+            <circle cx="115" cy="157" r="11" fill="#718891"/>
+            <circle cx="293" cy="157" r="28" fill="#101820" stroke="#d9e8e8" stroke-width="5"/>
+            <circle cx="293" cy="157" r="11" fill="#718891"/>
+          </svg>
+        </div>
+      </section>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title">アドオンの特徴</h2>
+        <div class="features">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">▰</div>
+            <h3>運転できる車</h3>
+            <p>2人乗り。乗車して車を操作できます。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">⚿</div>
+            <h3>車ごとの専用キー</h3>
+            <p>最初に使った鍵が登録され、同じ鍵だけで施錠・解錠できます。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>ダメージ無効</h3>
+            <p>攻撃や落下などのダメージを受けません。</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">×</div>
+            <h3>車撤去アイテム</h3>
+            <p>アイテムを車に使うと、音と煙とともに撤去できます。</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="install-title">
+        <h2 id="install-title">導入方法</h2>
+        <div class="install">
+          <div class="install-panel">
+            <h3>かんたんインストール</h3>
+            <p>ダウンロードした <code>car-addon.mcaddon</code> を開き、Minecraftにインポート。ワールド設定でBehavior PackとResource Packを有効にしてください。</p>
+          </div>
+          <div class="install-panel">
+            <h3>アイテムの入手</h3>
+            <p>チートを有効にして、次のコマンドを実行してください。</p>
+            <code>/give @s myname:car_key</code>
+            <code>/give @s myname:car_remover</code>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Minecraft Car Add-on</span>
+      <a href="https://github.com/nodmiz3/minecraft-car-addon">ソースコードを見る ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
