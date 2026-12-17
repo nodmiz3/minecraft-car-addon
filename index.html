@@ -71,6 +71,33 @@
 
     .repo-link:hover { color: var(--text); }
 
+    .header-actions,
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .header-nav a:hover { color: var(--text); }
+
+    .language-toggle {
+      min-height: 38px;
+      padding: 0 12px;
+      border: 1px solid #ffffff2a;
+      border-radius: 9px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      font-size: .9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .hero {
       display: grid;
       min-height: 440px;
@@ -252,6 +279,7 @@
     }
 
     footer a { color: var(--text); text-decoration: none; }
+    [hidden] { display: none !important; }
 
     @media (max-width: 760px) {
       .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 38px; }
@@ -263,7 +291,11 @@
 
     @media (max-width: 460px) {
       .wrap { width: min(100% - 28px, 1080px); }
+      header { flex-wrap: wrap; }
       .repo-link { font-size: .86rem; }
+      .header-actions, .header-nav { gap: 9px; }
+      .header-nav a { font-size: .86rem; }
+      .language-toggle { min-height: 34px; padding: 0 9px; }
       .features { grid-template-columns: 1fr; }
       footer { flex-direction: column; }
     }
@@ -283,26 +315,32 @@
         </span>
         <span>Minecraft Car Add-on</span>
       </a>
-      <a class="repo-link" href="https://github.com/nodmiz3/minecraft-car-addon">GitHub リポジトリ ↗</a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="Site navigation">
+          <a href="changelog.html"><span data-lang="ja">変更ログ</span><span data-lang="en" hidden>Changelog</span></a>
+          <a class="repo-link" href="https://github.com/nodmiz3/minecraft-car-addon">GitHub ↗</a>
+        </nav>
+        <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
+      </div>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div>
-          <div class="eyebrow">Bedrock Edition Add-on</div>
-          <h1 id="hero-title">自分の車で、<br>世界を走ろう。</h1>
-          <p class="lead">乗れる車に専用キーと撤去アイテムを追加。キーの操作にはサウンドとパーティクルの演出も。</p>
+          <div class="eyebrow"><span data-lang="ja">Bedrock Edition アドオン</span><span data-lang="en" hidden>Bedrock Edition Add-on</span></div>
+          <h1 id="hero-title"><span data-lang="ja">自分の車で、<br>世界を走ろう。</span><span data-lang="en" hidden>Take your own car<br>out for a drive.</span></h1>
+          <p class="lead"><span data-lang="ja">乗れる車に専用キーと撤去アイテムを追加。キーの操作にはサウンドとパーティクルの演出も。</span><span data-lang="en" hidden>Drive a rideable car with dedicated keys and a remover item, plus sound and particle effects.</span></p>
           <div class="actions">
             <a class="button button-primary" href="https://github.com/nodmiz3/minecraft-car-addon/releases/latest/download/car-addon.mcaddon" download>
-              <span aria-hidden="true">↓</span> アドオンをダウンロード
+              <span aria-hidden="true">↓</span><span data-lang="ja">アドオンをダウンロード</span><span data-lang="en" hidden>Download Add-on</span>
             </a>
-            <a class="button" href="https://github.com/nodmiz3/minecraft-car-addon/releases">リリース一覧</a>
+            <a class="button" href="https://github.com/nodmiz3/minecraft-car-addon/releases"><span data-lang="ja">リリース一覧</span><span data-lang="en" hidden>All Releases</span></a>
           </div>
-          <p class="version">Minecraft Bedrock 1.21.100 以上</p>
+          <p class="version"><span data-lang="ja">Minecraft Bedrock 1.21.100 以上</span><span data-lang="en" hidden>Minecraft Bedrock 1.21.100 or later</span></p>
         </div>
 
-        <div class="hero-art" aria-label="車アドオンのイメージ">
-          <svg class="hero-car" viewBox="0 0 360 220" role="img" aria-label="車のイラスト">
+        <div class="hero-art" aria-hidden="true">
+          <svg class="hero-car" viewBox="0 0 360 220">
             <defs>
               <linearGradient id="body" x1="0" x2="1" y1="0" y2="1">
                 <stop offset="0" stop-color="#65d9d0"/>
@@ -328,59 +366,59 @@
       </section>
 
       <section aria-labelledby="features-title">
-        <h2 id="features-title">アドオンの特徴</h2>
+        <h2 id="features-title"><span data-lang="ja">アドオンの特徴</span><span data-lang="en" hidden>Features</span></h2>
         <div class="features">
           <article class="card">
             <div class="card-icon" aria-hidden="true">▰</div>
-            <h3>運転できる車</h3>
-            <p>2人乗り。乗車して車を操作できます。</p>
+            <h3><span data-lang="ja">運転できる車</span><span data-lang="en" hidden>Drivable car</span></h3>
+            <p><span data-lang="ja">2人乗り。乗車して車を操作できます。</span><span data-lang="en" hidden>Two seats. Ride and control the car.</span></p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">⚿</div>
-            <h3>車ごとの専用キー</h3>
-            <p>最初に使った鍵が登録され、同じ鍵だけで施錠・解錠できます。</p>
+            <h3><span data-lang="ja">車ごとの専用キー</span><span data-lang="en" hidden>Dedicated car keys</span></h3>
+            <p><span data-lang="ja">最初に使った鍵が登録され、同じ鍵だけで施錠・解錠できます。</span><span data-lang="en" hidden>The first key used is registered; only that key can lock or unlock the car.</span></p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">✦</div>
-            <h3>ダメージ無効</h3>
-            <p>攻撃や落下などのダメージを受けません。</p>
+            <h3><span data-lang="ja">ダメージ無効</span><span data-lang="en" hidden>Damage resistant</span></h3>
+            <p><span data-lang="ja">攻撃や落下などのダメージを受けません。</span><span data-lang="en" hidden>Immune to attacks, falls, and other damage.</span></p>
           </article>
           <article class="card">
             <div class="card-icon" aria-hidden="true">×</div>
-            <h3>車撤去アイテム</h3>
-            <p>アイテムを車に使うと、音と煙とともに撤去できます。</p>
+            <h3><span data-lang="ja">車撤去アイテム</span><span data-lang="en" hidden>Car remover</span></h3>
+            <p><span data-lang="ja">アイテムを車に使うと、音と煙とともに撤去できます。</span><span data-lang="en" hidden>Use it on a car to remove it with sound and smoke effects.</span></p>
           </article>
         </div>
       </section>
 
       <section aria-labelledby="recipes-title">
-        <h2 id="recipes-title">クラフトレシピ</h2>
+        <h2 id="recipes-title"><span data-lang="ja">クラフトレシピ</span><span data-lang="en" hidden>Crafting Recipes</span></h2>
         <div class="recipe-grid">
           <article class="card">
-            <h3>車のスポーンエッグ</h3>
-            <p>鉄インゴット ×4、レッドストーン ×2、トロッコ ×1</p>
+            <h3><span data-lang="ja">車のスポーンエッグ</span><span data-lang="en" hidden>Car Spawn Egg</span></h3>
+            <p><span data-lang="ja">鉄インゴット ×4、レッドストーン ×2、トロッコ ×1</span><span data-lang="en" hidden>4 iron ingots, 2 redstone dust, 1 minecart</span></p>
           </article>
           <article class="card">
-            <h3>車の鍵</h3>
-            <p>金インゴット ×1、鉄塊 ×2</p>
+            <h3><span data-lang="ja">車の鍵</span><span data-lang="en" hidden>Car Key</span></h3>
+            <p><span data-lang="ja">金インゴット ×1、鉄塊 ×2</span><span data-lang="en" hidden>1 gold ingot, 2 iron nuggets</span></p>
           </article>
           <article class="card">
-            <h3>車撤去アイテム</h3>
-            <p>鉄インゴット ×4、レッドストーン ×1</p>
+            <h3><span data-lang="ja">車撤去アイテム</span><span data-lang="en" hidden>Car Remover</span></h3>
+            <p><span data-lang="ja">鉄インゴット ×4、レッドストーン ×1</span><span data-lang="en" hidden>4 iron ingots, 1 redstone dust</span></p>
           </article>
         </div>
       </section>
 
       <section aria-labelledby="install-title">
-        <h2 id="install-title">導入方法</h2>
+        <h2 id="install-title"><span data-lang="ja">導入方法</span><span data-lang="en" hidden>Installation</span></h2>
         <div class="install">
           <div class="install-panel">
-            <h3>かんたんインストール</h3>
-            <p>ダウンロードした <code>car-addon.mcaddon</code> を開き、Minecraftにインポート。ワールド設定でBehavior PackとResource Packを有効にしてください。</p>
+            <h3><span data-lang="ja">かんたんインストール</span><span data-lang="en" hidden>Quick install</span></h3>
+            <p><span data-lang="ja">ダウンロードした</span><span data-lang="en" hidden>Open the downloaded</span> <code>car-addon.mcaddon</code> <span data-lang="ja">を開き、Minecraftにインポート。ワールド設定でBehavior PackとResource Packを有効にしてください。</span><span data-lang="en" hidden>file to import it into Minecraft. Enable both the Behavior Pack and Resource Pack in your world settings.</span></p>
           </div>
           <div class="install-panel">
-            <h3>アイテムの入手</h3>
-            <p>チートを有効にして、次のコマンドを実行してください。</p>
+            <h3><span data-lang="ja">アイテムの入手</span><span data-lang="en" hidden>Get the items</span></h3>
+            <p><span data-lang="ja">チートを有効にして、次のコマンドを実行してください。</span><span data-lang="en" hidden>Enable cheats and run these commands.</span></p>
             <code>/give @s myname:car_key</code>
             <code>/give @s myname:car_remover</code>
           </div>
@@ -390,8 +428,9 @@
 
     <footer>
       <span>Minecraft Car Add-on</span>
-      <a href="https://github.com/nodmiz3/minecraft-car-addon">ソースコードを見る ↗</a>
+      <a href="https://github.com/nodmiz3/minecraft-car-addon"><span data-lang="ja">ソースコードを見る ↗</span><span data-lang="en" hidden>View source ↗</span></a>
     </footer>
   </div>
+  <script src="site.js"></script>
 </body>
 </html>
