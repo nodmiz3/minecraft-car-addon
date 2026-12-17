@@ -201,6 +201,14 @@
     .card h3 { margin: 0 0 5px; font-size: 1.05rem; }
     .card p { margin: 0; color: var(--muted); font-size: .92rem; }
 
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .recipe-grid .card { min-height: 130px; }
+
     .install {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -249,6 +257,7 @@
       .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 38px; }
       .hero-art { min-height: 240px; }
       .features { grid-template-columns: repeat(2, 1fr); }
+      .recipe-grid { grid-template-columns: 1fr; }
       .install { grid-template-columns: 1fr; }
     }
 
@@ -340,6 +349,24 @@
             <div class="card-icon" aria-hidden="true">×</div>
             <h3>車撤去アイテム</h3>
             <p>アイテムを車に使うと、音と煙とともに撤去できます。</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="recipes-title">
+        <h2 id="recipes-title">クラフトレシピ</h2>
+        <div class="recipe-grid">
+          <article class="card">
+            <h3>車のスポーンエッグ</h3>
+            <p>鉄インゴット ×4、レッドストーン ×2、トロッコ ×1</p>
+          </article>
+          <article class="card">
+            <h3>車の鍵</h3>
+            <p>金インゴット ×1、鉄塊 ×2</p>
+          </article>
+          <article class="card">
+            <h3>車撤去アイテム</h3>
+            <p>鉄インゴット ×4、レッドストーン ×1</p>
           </article>
         </div>
       </section>

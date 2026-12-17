@@ -10,6 +10,14 @@ Bedrock Edition add-on containing a drivable car, individually registered car ke
 - The car remover item deletes the targeted car and is not consumed.
 - Locking, unlocking, and removal have sound and particle effects.
 
+## Crafting recipes
+
+Craft these items at a crafting table:
+
+- Car spawn egg: 4 iron ingots, 2 redstone dust, and 1 minecart.
+- Car key: 1 gold ingot and 2 iron nuggets.
+- Car remover: 4 iron ingots and 1 redstone dust.
+
 ## Installation
 
 Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.21.100 or newer.

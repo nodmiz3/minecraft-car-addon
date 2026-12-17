@@ -1,0 +1,26 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "myname:car_key"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            "G  ",
+            " I ",
+            " I "
+        ],
+        "key": {
+            "G": {
+                "item": "minecraft:gold_ingot"
+            },
+            "I": {
+                "item": "minecraft:iron_nugget"
+            }
+        },
+        "result": {
+            "item": "myname:car_key",
+            "count": 1
+        }
+    }
+}

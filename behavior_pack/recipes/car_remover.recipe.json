@@ -1,0 +1,26 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "myname:car_remover"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            " I ",
+            "IRI",
+            " I "
+        ],
+        "key": {
+            "I": {
+                "item": "minecraft:iron_ingot"
+            },
+            "R": {
+                "item": "minecraft:redstone"
+            }
+        },
+        "result": {
+            "item": "myname:car_remover",
+            "count": 1
+        }
+    }
+}

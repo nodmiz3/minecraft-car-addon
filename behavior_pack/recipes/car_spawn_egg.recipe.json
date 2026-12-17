@@ -1,0 +1,29 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "myname:car_spawn_egg"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            " I ",
+            "RMR",
+            "III"
+        ],
+        "key": {
+            "I": {
+                "item": "minecraft:iron_ingot"
+            },
+            "R": {
+                "item": "minecraft:redstone"
+            },
+            "M": {
+                "item": "minecraft:minecart"
+            }
+        },
+        "result": {
+            "item": "myname:jjj_spawn_egg",
+            "count": 1
+        }
+    }
+}
