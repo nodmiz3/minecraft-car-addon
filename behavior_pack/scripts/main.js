@@ -122,6 +122,12 @@ function handleRemoverUse(player, car, selectedSlot) {
     sendMessage(player, "message.car_remover.removed");
 }
 
+world.beforeEvents.entityHurt.subscribe((event) => {
+    if (event.hurtEntity.typeId === CAR_TYPE_ID) {
+        event.cancel = true;
+    }
+});
+
 world.beforeEvents.playerInteractWithEntity.subscribe((event) => {
     const itemTypeId = event.itemStack?.typeId;
     if (
