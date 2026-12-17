@@ -20,47 +20,54 @@
 					"parent": "root",
 					"pivot": [0, 0, 0],
 					"cubes": [
-						{"origin": [-9, 3, -16], "size": [18, 9, 32], "uv": [0, 0]}
+						{"origin": [-10, 3, -16], "size": [20, 10, 32], "uv": [0, 0]},
+						{"origin": [-8, 12, -9], "size": [16, 10, 18], "uv": [0, 44]},
+						{"origin": [-9, 21, -10], "size": [18, 1, 20], "uv": [0, 100]},
+						{"origin": [-7, 22, -9], "size": [14, 1, 18], "uv": [64, 80]},
+						{"origin": [-9, 9, -17], "size": [3, 1, 1], "uv": [110, 44]},
+						{"origin": [6, 9, -17], "size": [3, 1, 1], "uv": [110, 44]},
+						{"origin": [-9, 9, 16], "size": [3, 1, 1], "uv": [120, 44]},
+						{"origin": [6, 9, 16], "size": [3, 1, 1], "uv": [120, 44]}
 					]
 				},
 				{
 					"name": "steering_wheel",
 					"parent": "body",
-					"pivot": [0, 13, -7],
+					"pivot": [0, 14, -7],
 					"cubes": [
-						{"origin": [-3, 14, -9], "size": [6, 6, 2], "uv": [0, 20]}
+						{"origin": [-3, 14, -9], "size": [6, 6, 2], "uv": [0, 80]}
 					]
 				},
 				{
 					"name": "wheel_front_left",
 					"parent": "root",
-					"pivot": [10, 5, -13],
+					"pivot": [10, 5, -8],
 					"cubes": [
-						{"origin": [9, 0, -18], "size": [6, 10, 10], "uv": [0, 0]}
+						{"origin": [8, 0, -13], "size": [4, 10, 10], "uv": [72, 20]}
 					]
 				},
 				{
 					"name": "wheel_front_right",
 					"parent": "root",
-					"pivot": [-10, 5, -13],
+					"pivot": [-10, 5, -8],
 					"cubes": [
-						{"origin": [-15, 0, -18], "size": [6, 10, 10], "uv": [0, 0], "mirror": true}
+						{"origin": [-12, 0, -13], "size": [4, 10, 10], "uv": [72, 20], "mirror": true}
 					]
 				},
 				{
 					"name": "wheel_back_left",
 					"parent": "root",
-					"pivot": [10, 5, 13],
+					"pivot": [10, 5, 8],
 					"cubes": [
-						{"origin": [9, 0, 8], "size": [6, 10, 10], "uv": [0, 0]}
+						{"origin": [8, 0, 3], "size": [4, 10, 10], "uv": [72, 20]}
 					]
 				},
 				{
 					"name": "wheel_back_right",
 					"parent": "root",
-					"pivot": [-10, 5, 13],
+					"pivot": [-10, 5, 8],
 					"cubes": [
-						{"origin": [-15, 0, 8], "size": [6, 10, 10], "uv": [0, 0], "mirror": true}
+						{"origin": [-12, 0, 3], "size": [4, 10, 10], "uv": [72, 20], "mirror": true}
 					]
 				}
 			]
