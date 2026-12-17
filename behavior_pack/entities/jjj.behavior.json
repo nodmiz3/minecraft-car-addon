@@ -38,6 +38,9 @@
             "minecraft:pushable": {
                 "is_pushable": false
             },
+            "minecraft:knockback_resistance": {
+                "value": 1
+            },
             "minecraft:push_through": {
                 "value": 1
             },
