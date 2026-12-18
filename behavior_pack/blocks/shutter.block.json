@@ -41,8 +41,7 @@
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 6
             },
-            "minecraft:loot": "loot_tables/blocks/shutter.json",
-            "myname:shutter_controller": {}
+            "minecraft:loot": "loot_tables/blocks/shutter.json"
         },
         "permutations": [
             {

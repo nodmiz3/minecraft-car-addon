@@ -4,7 +4,6 @@ const CAR_TYPE_ID = "myname:jjj";
 const KEY_TYPE_ID = "myname:car_key";
 const REMOVER_TYPE_ID = "myname:car_remover";
 const SHUTTER_TYPE_ID = "myname:shutter";
-const SHUTTER_COMPONENT_ID = "myname:shutter_controller";
 const SHUTTER_PART_STATE = "myname:shutter_part";
 const SHUTTER_OPEN_STATE = "myname:shutter_open";
 const CARDINAL_DIRECTION_STATE = "minecraft:cardinal_direction";
@@ -13,8 +12,8 @@ const ITEM_KEY_ID_PROPERTY = "myname:key_id";
 const ENTITY_KEY_ID_PROPERTY = "myname:key_id";
 const LOCKED_PROPERTY = "myname:locked";
 
-function getShutterDirection(block) {
-    const direction = block.permutation.getState(CARDINAL_DIRECTION_STATE);
+function getShutterDirection(permutation) {
+    const direction = permutation.getState(CARDINAL_DIRECTION_STATE);
     if (direction === "south" || direction === "east" || direction === "west") {
         return direction;
     }
@@ -28,17 +27,17 @@ function getShutterColumnOffset(direction) {
     return { x: 1, z: 0 };
 }
 
-function getShutterAnchor(block) {
-    const part = block.permutation.getState(SHUTTER_PART_STATE);
+function getShutterAnchor(location, permutation) {
+    const part = permutation.getState(SHUTTER_PART_STATE);
     if (typeof part !== "number" || part < 0 || part > 8) return undefined;
 
     const row = Math.floor(part / 3);
     const column = part % 3;
-    const offset = getShutterColumnOffset(getShutterDirection(block));
+    const offset = getShutterColumnOffset(getShutterDirection(permutation));
     return {
-        x: block.location.x - offset.x * column,
-        y: block.location.y - row,
-        z: block.location.z - offset.z * column
+        x: location.x - offset.x * column,
+        y: location.y - row,
+        z: location.z - offset.z * column
     };
 }
 
@@ -85,10 +84,10 @@ function placeShutterParts(dimension, anchor, direction) {
 }
 
 function toggleShutter(block, player) {
-    const anchor = getShutterAnchor(block);
+    const anchor = getShutterAnchor(block.location, block.permutation);
     if (!anchor) return;
 
-    const direction = getShutterDirection(block);
+    const direction = getShutterDirection(block.permutation);
     const isOpen = block.permutation.getState(SHUTTER_OPEN_STATE) === true;
     for (let part = 0; part < 9; part++) {
         const target = block.dimension.getBlock(getShutterPartLocation(anchor, direction, part));
@@ -234,28 +233,32 @@ world.beforeEvents.entityHurt.subscribe((event) => {
     }
 });
 
-system.beforeEvents.startup.subscribe((event) => {
-    event.blockComponentRegistry.registerCustomComponent(SHUTTER_COMPONENT_ID, {
-        onPlace: ({ block }) => {
-            if (block.permutation.getState(SHUTTER_PART_STATE) === 0) {
-                const direction = getShutterDirection(block);
-                const anchor = { ...block.location };
-                const dimension = block.dimension;
-                system.run(() => placeShutterParts(dimension, anchor, direction));
-            }
-        },
-        onPlayerInteract: ({ block, player }) => {
-            toggleShutter(block, player);
-        },
-        onPlayerBreak: ({ block }) => {
-            const anchor = getShutterAnchor(block);
-            if (!anchor) return;
-            const direction = getShutterDirection(block);
-            const brokenLocation = { ...block.location };
-            const dimension = block.dimension;
-            system.run(() => removeShutterParts(dimension, anchor, direction, brokenLocation));
-        }
-    });
+world.afterEvents.playerPlaceBlock.subscribe((event) => {
+    const block = event.block;
+    if (block.typeId !== SHUTTER_TYPE_ID) return;
+
+    const anchor = { ...block.location };
+    const direction = getShutterDirection(block.permutation);
+    const dimension = block.dimension;
+    system.run(() => placeShutterParts(dimension, anchor, direction));
+});
+
+world.afterEvents.playerInteractWithBlock.subscribe((event) => {
+    if (event.isFirstEvent && event.block.typeId === SHUTTER_TYPE_ID) {
+        toggleShutter(event.block, event.player);
+    }
+});
+
+world.afterEvents.playerBreakBlock.subscribe((event) => {
+    const block = event.block;
+    const permutation = event.brokenBlockPermutation;
+    const anchor = getShutterAnchor(block.location, permutation);
+    if (!anchor) return;
+
+    const direction = getShutterDirection(permutation);
+    const brokenLocation = { ...block.location };
+    const dimension = event.dimension;
+    system.run(() => removeShutterParts(dimension, anchor, direction, brokenLocation));
 });
 
 world.beforeEvents.playerInteractWithEntity.subscribe((event) => {
