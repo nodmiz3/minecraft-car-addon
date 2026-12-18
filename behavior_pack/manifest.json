@@ -4,7 +4,7 @@
 		"name": "Car - Behavior Pack",
 		"description": "car Behavior Pack",
 		"uuid": "0eee384a-2c98-72f9-89d1-99ab16e0f874",
-		"version": [1, 4, 0],
+		"version": [1, 4, 1],
 		"min_engine_version": [1, 21, 100]
 	},
 	"metadata": {
@@ -15,13 +15,13 @@
 	"modules": [
 		{
 			"description": "Behavior",
-			"version": [1, 4, 0],
+			"version": [1, 4, 1],
 			"uuid": "7b692566-973c-7b5c-2234-629822593090",
 			"type": "data"
 		},
 		{
 			"description": "Car key registration",
-			"version": [1, 4, 0],
+			"version": [1, 4, 1],
 			"uuid": "c57a5d24-4516-4d92-894c-6f2c47598212",
 			"type": "script",
 			"language": "javascript",
@@ -31,7 +31,7 @@
 	"dependencies": [
 		{
 			"uuid": "9abf3c13-a93c-ec4c-fa1e-d86dc9f8eb55",
-			"version": [1, 4, 0]
+			"version": [1, 4, 1]
 		},
 		{
 			"module_name": "@minecraft/server",

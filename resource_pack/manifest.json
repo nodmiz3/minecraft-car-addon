@@ -4,7 +4,7 @@
 		"name": "Car - Resource Pack",
 		"description": "car Resource Pack",
 		"uuid": "9abf3c13-a93c-ec4c-fa1e-d86dc9f8eb55",
-		"version": [1, 4, 0],
+		"version": [1, 4, 1],
 		"min_engine_version": [1, 21, 100]
 	},
 	"metadata": {
@@ -17,7 +17,7 @@
 			"description": "car",
 			"type": "resources",
 			"uuid": "82e496e2-28a5-61f0-cc60-2d4aa8325a9f",
-			"version": [1, 4, 0]
+			"version": [1, 4, 1]
 		}
 	]
 }

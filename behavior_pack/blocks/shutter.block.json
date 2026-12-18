@@ -26,7 +26,9 @@
                 "enabled_states": ["minecraft:cardinal_direction"]
             },
             "minecraft:destructible_by_mining": {
-                "seconds_to_destroy": 2,
+                "seconds_to_destroy": 2
+            },
+            "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 6
             },
             "minecraft:loot": "loot_tables/blocks/shutter.json",
