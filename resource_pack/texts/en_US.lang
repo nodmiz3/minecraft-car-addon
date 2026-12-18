@@ -13,3 +13,5 @@ message.car_key.unlocked=Car unlocked.
 message.car_remover.removed=Car removed.
 message.shutter.opened=Opened the shutter.
 message.shutter.closed=Closed the shutter.
+message.shutter.placed=Placed the 3x3 shutter.
+message.shutter.space_required=Clear the surrounding area and place the shutter again. The item was returned.

@@ -12,4 +12,6 @@ message.car_key.unlocked=車を解錠しました。
 message.car_remover.removed=車を撤去しました。
 message.shutter.opened=シャッターを開きました。
 message.shutter.closed=シャッターを閉じました。
+message.shutter.placed=シャッターを3×3で設置しました。
+message.shutter.space_required=周囲を空けてからシャッターを置いてください。アイテムは戻しました。
 action.hint.exit.myname:jjj=スニークまたはジャンプまたはまたはで降りる

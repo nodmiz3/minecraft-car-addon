@@ -1,4 +1,4 @@
-import { BlockPermutation, ItemStack, system, world } from "@minecraft/server";
+import { ItemStack, system, world } from "@minecraft/server";
 
 const CAR_TYPE_ID = "myname:jjj";
 const KEY_TYPE_ID = "myname:car_key";
@@ -56,9 +56,20 @@ function setShutterOpen(block, isOpen) {
     block.setPermutation(block.permutation.withState(SHUTTER_OPEN_STATE, isOpen));
 }
 
-function placeShutterParts(dimension, anchor, direction) {
+function notifyShutter(player, message) {
+    if (player.isValid) {
+        player.sendMessage({ translate: message });
+    }
+}
+
+function placeShutterParts(dimension, anchor, direction, player) {
     const root = dimension.getBlock(anchor);
-    if (root?.typeId !== SHUTTER_TYPE_ID || root.permutation.getState(SHUTTER_PART_STATE) !== 0) return;
+    if (root?.typeId !== SHUTTER_TYPE_ID) return;
+    root.setPermutation(
+        root.permutation
+            .withState(SHUTTER_PART_STATE, 0)
+            .withState(SHUTTER_OPEN_STATE, false)
+    );
     const parts = [];
 
     for (let part = 1; part < 9; part++) {
@@ -67,6 +78,7 @@ function placeShutterParts(dimension, anchor, direction) {
         if (!target || !target.isAir) {
             dimension.spawnItem(new ItemStack(SHUTTER_TYPE_ID), anchor);
             root.setType("minecraft:air");
+            notifyShutter(player, "message.shutter.space_required");
             return;
         }
         parts.push({ part, location });
@@ -75,12 +87,15 @@ function placeShutterParts(dimension, anchor, direction) {
     for (const { part, location } of parts) {
         const target = dimension.getBlock(location);
         if (!target) continue;
-        target.setPermutation(BlockPermutation.resolve(SHUTTER_TYPE_ID, {
-            [CARDINAL_DIRECTION_STATE]: direction,
-            [SHUTTER_PART_STATE]: part,
-            [SHUTTER_OPEN_STATE]: false
-        }));
+        target.setType(SHUTTER_TYPE_ID);
+        target.setPermutation(
+            target.permutation
+                .withState(CARDINAL_DIRECTION_STATE, direction)
+                .withState(SHUTTER_PART_STATE, part)
+                .withState(SHUTTER_OPEN_STATE, false)
+        );
     }
+    notifyShutter(player, "message.shutter.placed");
 }
 
 function toggleShutter(block, player) {
@@ -240,7 +255,8 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
     const anchor = { ...block.location };
     const direction = getShutterDirection(block.permutation);
     const dimension = block.dimension;
-    system.run(() => placeShutterParts(dimension, anchor, direction));
+    const player = event.player;
+    system.run(() => placeShutterParts(dimension, anchor, direction, player));
 });
 
 world.afterEvents.playerInteractWithBlock.subscribe((event) => {
