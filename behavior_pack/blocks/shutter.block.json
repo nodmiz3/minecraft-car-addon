@@ -1,0 +1,50 @@
+{
+    "format_version": "1.21.80",
+    "minecraft:block": {
+        "description": {
+            "identifier": "myname:shutter",
+            "menu_category": {
+                "category": "construction"
+            },
+            "states": {
+                "minecraft:cardinal_direction": ["north", "south", "east", "west"],
+                "myname:shutter_part": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+                "myname:shutter_open": [false, true]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "shutter_closed",
+                    "render_method": "opaque"
+                }
+            },
+            "minecraft:collision_box": true,
+            "minecraft:selection_box": true,
+            "minecraft:placement_direction": {
+                "enabled_states": ["minecraft:cardinal_direction"]
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 2,
+                "explosion_resistance": 6
+            },
+            "minecraft:loot": "loot_tables/blocks/shutter.json",
+            "myname:shutter_controller": {}
+        },
+        "permutations": [
+            {
+                "condition": "query.block_state('myname:shutter_open') == true",
+                "components": {
+                    "minecraft:collision_box": false,
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "shutter_open",
+                            "render_method": "blend"
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

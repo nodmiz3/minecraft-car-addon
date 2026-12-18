@@ -1,12 +1,118 @@
-import { system, world } from "@minecraft/server";
+import { BlockPermutation, ItemStack, system, world } from "@minecraft/server";
 
 const CAR_TYPE_ID = "myname:jjj";
 const KEY_TYPE_ID = "myname:car_key";
 const REMOVER_TYPE_ID = "myname:car_remover";
+const SHUTTER_TYPE_ID = "myname:shutter";
+const SHUTTER_COMPONENT_ID = "myname:shutter_controller";
+const SHUTTER_PART_STATE = "myname:shutter_part";
+const SHUTTER_OPEN_STATE = "myname:shutter_open";
+const CARDINAL_DIRECTION_STATE = "minecraft:cardinal_direction";
 const ITEM_CAR_ID_PROPERTY = "myname:car_id";
 const ITEM_KEY_ID_PROPERTY = "myname:key_id";
 const ENTITY_KEY_ID_PROPERTY = "myname:key_id";
 const LOCKED_PROPERTY = "myname:locked";
+
+function getShutterDirection(block) {
+    const direction = block.permutation.getState(CARDINAL_DIRECTION_STATE);
+    if (direction === "south" || direction === "east" || direction === "west") {
+        return direction;
+    }
+    return "north";
+}
+
+function getShutterColumnOffset(direction) {
+    if (direction === "south") return { x: -1, z: 0 };
+    if (direction === "east") return { x: 0, z: 1 };
+    if (direction === "west") return { x: 0, z: -1 };
+    return { x: 1, z: 0 };
+}
+
+function getShutterAnchor(block) {
+    const part = block.permutation.getState(SHUTTER_PART_STATE);
+    if (typeof part !== "number" || part < 0 || part > 8) return undefined;
+
+    const row = Math.floor(part / 3);
+    const column = part % 3;
+    const offset = getShutterColumnOffset(getShutterDirection(block));
+    return {
+        x: block.location.x - offset.x * column,
+        y: block.location.y - row,
+        z: block.location.z - offset.z * column
+    };
+}
+
+function getShutterPartLocation(anchor, direction, part) {
+    const offset = getShutterColumnOffset(direction);
+    const column = part % 3;
+    const row = Math.floor(part / 3);
+    return {
+        x: anchor.x + offset.x * column,
+        y: anchor.y + row,
+        z: anchor.z + offset.z * column
+    };
+}
+
+function setShutterOpen(block, isOpen) {
+    block.setPermutation(block.permutation.withState(SHUTTER_OPEN_STATE, isOpen));
+}
+
+function placeShutterParts(dimension, anchor, direction) {
+    const root = dimension.getBlock(anchor);
+    if (root?.typeId !== SHUTTER_TYPE_ID || root.permutation.getState(SHUTTER_PART_STATE) !== 0) return;
+    const parts = [];
+
+    for (let part = 1; part < 9; part++) {
+        const location = getShutterPartLocation(anchor, direction, part);
+        const target = dimension.getBlock(location);
+        if (!target || !target.isAir) {
+            dimension.spawnItem(new ItemStack(SHUTTER_TYPE_ID), anchor);
+            root.setType("minecraft:air");
+            return;
+        }
+        parts.push({ part, location });
+    }
+
+    for (const { part, location } of parts) {
+        const target = dimension.getBlock(location);
+        if (!target) continue;
+        target.setPermutation(BlockPermutation.resolve(SHUTTER_TYPE_ID, {
+            [CARDINAL_DIRECTION_STATE]: direction,
+            [SHUTTER_PART_STATE]: part,
+            [SHUTTER_OPEN_STATE]: false
+        }));
+    }
+}
+
+function toggleShutter(block, player) {
+    const anchor = getShutterAnchor(block);
+    if (!anchor) return;
+
+    const direction = getShutterDirection(block);
+    const isOpen = block.permutation.getState(SHUTTER_OPEN_STATE) === true;
+    for (let part = 0; part < 9; part++) {
+        const target = block.dimension.getBlock(getShutterPartLocation(anchor, direction, part));
+        if (target?.typeId === SHUTTER_TYPE_ID) {
+            setShutterOpen(target, !isOpen);
+        }
+    }
+
+    block.dimension.playSound(isOpen ? "close.iron_door" : "open.iron_door", block.location);
+    player?.sendMessage({ translate: isOpen ? "message.shutter.closed" : "message.shutter.opened" });
+}
+
+function removeShutterParts(dimension, anchor, direction, brokenLocation) {
+    for (let part = 0; part < 9; part++) {
+        const location = getShutterPartLocation(anchor, direction, part);
+        if (location.x === brokenLocation.x && location.y === brokenLocation.y && location.z === brokenLocation.z) {
+            continue;
+        }
+        const target = dimension.getBlock(location);
+        if (target?.typeId === SHUTTER_TYPE_ID) {
+            target.setType("minecraft:air");
+        }
+    }
+}
 
 function createKeyId() {
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
@@ -126,6 +232,30 @@ world.beforeEvents.entityHurt.subscribe((event) => {
     if (event.hurtEntity.typeId === CAR_TYPE_ID) {
         event.cancel = true;
     }
+});
+
+system.beforeEvents.startup.subscribe((event) => {
+    event.blockComponentRegistry.registerCustomComponent(SHUTTER_COMPONENT_ID, {
+        onPlace: ({ block }) => {
+            if (block.permutation.getState(SHUTTER_PART_STATE) === 0) {
+                const direction = getShutterDirection(block);
+                const anchor = { ...block.location };
+                const dimension = block.dimension;
+                system.run(() => placeShutterParts(dimension, anchor, direction));
+            }
+        },
+        onPlayerInteract: ({ block, player }) => {
+            toggleShutter(block, player);
+        },
+        onPlayerBreak: ({ block }) => {
+            const anchor = getShutterAnchor(block);
+            if (!anchor) return;
+            const direction = getShutterDirection(block);
+            const brokenLocation = { ...block.location };
+            const dimension = block.dimension;
+            system.run(() => removeShutterParts(dimension, anchor, direction, brokenLocation));
+        }
+    });
 });
 
 world.beforeEvents.playerInteractWithEntity.subscribe((event) => {

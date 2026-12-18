@@ -11,6 +11,7 @@ Bedrock Edition add-on containing a drivable car, individually registered car ke
 - Locking, unlocking, and removal have sound and particle effects.
 - The car has a turquoise body, pale trim, large windows, and black wheels.
 - The car model is enlarged by 35% for better visibility.
+- The iron shutter automatically forms a 3-by-3 panel, opens and closes when interacted with, and can be removed by breaking any panel block.
 
 ## Crafting recipes
 
@@ -19,6 +20,7 @@ Craft these items at a crafting table:
 - Car spawn egg: 4 iron ingots, 2 redstone dust, and 1 minecart.
 - Car key: 1 gold ingot and 2 iron nuggets.
 - Car remover: 4 iron ingots and 1 redstone dust.
+- Shutter: 8 iron ingots and 1 redstone dust.
 
 ## Installation
 
@@ -29,4 +31,5 @@ Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs ma
 ```text
 /give @s myname:car_key
 /give @s myname:car_remover
+/give @s myname:shutter
 ```

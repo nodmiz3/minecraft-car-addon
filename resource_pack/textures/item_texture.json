@@ -5,6 +5,9 @@
         },
         "car_remover": {
             "textures": "textures/items/car_remover"
+        },
+        "shutter": {
+            "textures": "textures/blocks/shutter"
         }
     }
 }
