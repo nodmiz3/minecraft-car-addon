@@ -20,6 +20,15 @@
                     "render_method": "opaque"
                 }
             },
+            "minecraft:item_visual": {
+                "geometry": "minecraft:geometry.full_block",
+                "material_instances": {
+                    "*": {
+                        "texture": "shutter_closed",
+                        "render_method": "opaque"
+                    }
+                }
+            },
             "minecraft:collision_box": true,
             "minecraft:selection_box": true,
             "minecraft:placement_direction": {
