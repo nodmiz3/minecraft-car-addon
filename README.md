@@ -11,7 +11,8 @@ Bedrock Edition add-on containing a drivable car, individually registered car ke
 - Locking, unlocking, and removal have sound and particle effects.
 - The car has a turquoise body, pale trim, large windows, and black wheels.
 - The car model is enlarged by 35% for better visibility.
-- The iron shutter automatically forms a 3-by-3 panel, opens and closes when interacted with, and can be removed by breaking any panel block.
+- The iron shutter automatically forms a 3-by-3 panel, opens and closes when interacted with or powered by redstone, and can be removed by breaking any panel block.
+- Use the shutter rotator on any shutter block to rotate its expansion direction by 90 degrees. The rotator is not consumed.
 
 ## Crafting recipes
 
@@ -21,10 +22,11 @@ Craft these items at a crafting table:
 - Car key: 1 gold ingot and 2 iron nuggets.
 - Car remover: 4 iron ingots and 1 redstone dust.
 - Shutter: 8 iron ingots and 1 redstone dust.
+- Shutter rotator: 1 iron ingot, 1 redstone dust, and 1 stick.
 
 ## Installation
 
-Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. The add-on list shows a Behavior Pack and a Resource Pack; both are required. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.21.100 or newer.
+Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs manually in a world. The add-on list shows a Behavior Pack and a Resource Pack; both are required. This add-on uses the stable `@minecraft/server` Script API and requires Minecraft Bedrock 1.26.40 or newer.
 
 ## Items
 
@@ -32,4 +34,5 @@ Download `car-addon.mcaddon` and open it with Minecraft, or enable both packs ma
 /give @s myname:car_key
 /give @s myname:car_remover
 /give @s myname:shutter
+/give @s myname:shutter_rotator
 ```

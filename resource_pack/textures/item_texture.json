@@ -8,6 +8,9 @@
         },
         "shutter": {
             "textures": "textures/blocks/shutter"
+        },
+        "shutter_rotator": {
+            "textures": "textures/items/shutter_rotator"
         }
     }
 }

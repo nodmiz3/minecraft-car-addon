@@ -33,9 +33,9 @@
 				{
 					"name": "steering_wheel",
 					"parent": "body",
-					"pivot": [0, 14, -7],
+					"pivot": [0, 9, -6],
 					"cubes": [
-						{"origin": [-3, 14, -9], "size": [6, 6, 2], "uv": [0, 80]}
+						{"origin": [-3, 9, -8], "size": [6, 6, 2], "uv": [0, 80]}
 					]
 				},
 				{

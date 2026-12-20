@@ -72,10 +72,10 @@
                     "family_types": ["player"],
                     "seats": [
                         {
-                            "position": [0, 0.8, 0]
+                            "position": [0, 0.2, 0]
                         },
                         {
-                            "position": [0, 0.8, -1]
+                            "position": [0, 0.2, -1]
                         }
                     ]
                 }

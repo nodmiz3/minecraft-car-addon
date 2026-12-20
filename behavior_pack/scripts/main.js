@@ -4,9 +4,16 @@ const CAR_TYPE_ID = "myname:jjj";
 const KEY_TYPE_ID = "myname:car_key";
 const REMOVER_TYPE_ID = "myname:car_remover";
 const SHUTTER_TYPE_ID = "myname:shutter";
+const SHUTTER_ROTATOR_TYPE_ID = "myname:shutter_rotator";
 const SHUTTER_PART_STATE = "myname:shutter_part";
 const SHUTTER_OPEN_STATE = "myname:shutter_open";
 const CARDINAL_DIRECTION_STATE = "minecraft:cardinal_direction";
+const NEXT_SHUTTER_DIRECTION = {
+    north: "east",
+    east: "south",
+    south: "west",
+    west: "north"
+};
 const ITEM_CAR_ID_PROPERTY = "myname:car_id";
 const ITEM_KEY_ID_PROPERTY = "myname:key_id";
 const ENTITY_KEY_ID_PROPERTY = "myname:key_id";
@@ -58,18 +65,26 @@ function setShutterOpen(block, isOpen) {
 
 function notifyShutter(player, message) {
     if (player.isValid) {
-        player.sendMessage({ translate: message });
+        player.sendMessage(message);
     }
 }
 
 function placeShutterParts(dimension, anchor, direction, player) {
     const root = dimension.getBlock(anchor);
-    if (root?.typeId !== SHUTTER_TYPE_ID) return;
-    root.setPermutation(
-        root.permutation
+    if (root?.typeId !== SHUTTER_TYPE_ID) {
+        notifyShutter(player, "シャッター本体を確認できませんでした。もう一度置いてください。");
+        return;
+    }
+    let rootPermutation;
+    try {
+        rootPermutation = root.permutation
             .withState(SHUTTER_PART_STATE, 0)
-            .withState(SHUTTER_OPEN_STATE, false)
-    );
+            .withState(SHUTTER_OPEN_STATE, false);
+        root.setPermutation(rootPermutation);
+    } catch (error) {
+        notifyShutter(player, `シャッター本体の状態設定に失敗しました: ${String(error)}`);
+        throw error;
+    }
     const parts = [];
 
     for (let part = 1; part < 9; part++) {
@@ -78,24 +93,25 @@ function placeShutterParts(dimension, anchor, direction, player) {
         if (!target || !target.isAir) {
             dimension.spawnItem(new ItemStack(SHUTTER_TYPE_ID), anchor);
             root.setType("minecraft:air");
-            notifyShutter(player, "message.shutter.space_required");
+            notifyShutter(player, "シャッターの周囲が塞がっています。空けてから置き直してください。");
             return;
         }
         parts.push({ part, location });
     }
 
     for (const { part, location } of parts) {
-        const target = dimension.getBlock(location);
-        if (!target) continue;
-        target.setType(SHUTTER_TYPE_ID);
-        target.setPermutation(
-            target.permutation
-                .withState(CARDINAL_DIRECTION_STATE, direction)
-                .withState(SHUTTER_PART_STATE, part)
-                .withState(SHUTTER_OPEN_STATE, false)
-        );
+        try {
+            const permutation = rootPermutation.withState(SHUTTER_PART_STATE, part);
+            dimension.setBlockPermutation(location, permutation);
+        } catch (error) {
+            notifyShutter(
+                player,
+                `シャッターのパーツ${part}を設置できませんでした: ${String(error)}`
+            );
+            throw error;
+        }
     }
-    notifyShutter(player, "message.shutter.placed");
+    notifyShutter(player, "シャッターを3×3で設置しました。");
 }
 
 function toggleShutter(block, player) {
@@ -126,6 +142,71 @@ function removeShutterParts(dimension, anchor, direction, brokenLocation) {
             target.setType("minecraft:air");
         }
     }
+}
+
+function getLocationKey(location) {
+    return `${location.x},${location.y},${location.z}`;
+}
+
+function rotateShutter(block, player) {
+    const anchor = getShutterAnchor(block.location, block.permutation);
+    if (!anchor) return;
+
+    const dimension = block.dimension;
+    const root = dimension.getBlock(anchor);
+    if (root?.typeId !== SHUTTER_TYPE_ID) return;
+
+    const oldDirection = getShutterDirection(root.permutation);
+    const newDirection = NEXT_SHUTTER_DIRECTION[oldDirection];
+    const isOpen = root.permutation.getState(SHUTTER_OPEN_STATE) === true;
+    const oldLocations = Array.from(
+        { length: 9 },
+        (_, part) => getShutterPartLocation(anchor, oldDirection, part)
+    );
+    const oldLocationKeys = new Set(oldLocations.map(getLocationKey));
+    const newLocations = Array.from(
+        { length: 9 },
+        (_, part) => getShutterPartLocation(anchor, newDirection, part)
+    );
+
+    for (const location of newLocations) {
+        const target = dimension.getBlock(location);
+        const isExistingPart = target?.typeId === SHUTTER_TYPE_ID &&
+            oldLocationKeys.has(getLocationKey(location));
+        if (!target || (!target.isAir && !isExistingPart)) {
+            player.sendMessage({ translate: "message.shutter.rotation_blocked" });
+            return;
+        }
+    }
+
+    const basePermutation = root.permutation
+        .withState(CARDINAL_DIRECTION_STATE, newDirection)
+        .withState(SHUTTER_OPEN_STATE, isOpen);
+    for (let part = 0; part < newLocations.length; part++) {
+        try {
+            dimension.setBlockPermutation(
+                newLocations[part],
+                basePermutation.withState(SHUTTER_PART_STATE, part)
+            );
+        } catch (error) {
+            player.sendMessage({
+                rawtext: [{ text: `シャッターの向きを変更できませんでした: ${String(error)}` }]
+            });
+            throw error;
+        }
+    }
+
+    const newLocationKeys = new Set(newLocations.map(getLocationKey));
+    for (const location of oldLocations) {
+        if (newLocationKeys.has(getLocationKey(location))) continue;
+        const target = dimension.getBlock(location);
+        if (target?.typeId === SHUTTER_TYPE_ID) {
+            target.setType("minecraft:air");
+        }
+    }
+
+    dimension.playSound("random.pop", anchor, { volume: 0.8, pitch: 1.1 });
+    player.sendMessage({ translate: "message.shutter.rotated" });
 }
 
 function createKeyId() {
@@ -248,6 +329,40 @@ world.beforeEvents.entityHurt.subscribe((event) => {
     }
 });
 
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+    blockComponentRegistry.registerCustomComponent("myname:shutter_redstone", {
+        onRedstoneUpdate(event) {
+            const isPowered = event.powerLevel > 0;
+            const wasPowered = event.previousPowerLevel > 0;
+            if (isPowered === wasPowered) return;
+
+            const { block } = event;
+            const anchor = getShutterAnchor(block.location, block.permutation);
+            if (!anchor) return;
+
+            const direction = getShutterDirection(block.permutation);
+            let changed = false;
+            for (let part = 0; part < 9; part++) {
+                const target = block.dimension.getBlock(
+                    getShutterPartLocation(anchor, direction, part)
+                );
+                if (target?.typeId !== SHUTTER_TYPE_ID) continue;
+                if (target.permutation.getState(SHUTTER_OPEN_STATE) === isPowered) continue;
+
+                setShutterOpen(target, isPowered);
+                changed = true;
+            }
+
+            if (changed) {
+                block.dimension.playSound(
+                    isPowered ? "open.iron_door" : "close.iron_door",
+                    anchor
+                );
+            }
+        }
+    });
+});
+
 world.afterEvents.playerPlaceBlock.subscribe((event) => {
     const block = event.block;
     if (block.typeId !== SHUTTER_TYPE_ID) return;
@@ -255,14 +370,29 @@ world.afterEvents.playerPlaceBlock.subscribe((event) => {
     const anchor = { ...block.location };
     const direction = getShutterDirection(block.permutation);
     const dimension = block.dimension;
+    notifyShutter(event.player, "シャッターを検出しました。設置しています...");
     const player = event.player;
     system.run(() => placeShutterParts(dimension, anchor, direction, player));
 });
 
 world.afterEvents.playerInteractWithBlock.subscribe((event) => {
-    if (event.isFirstEvent && event.block.typeId === SHUTTER_TYPE_ID) {
-        toggleShutter(event.block, event.player);
+    if (!event.isFirstEvent || event.block.typeId !== SHUTTER_TYPE_ID) return;
+
+    const itemTypeId = event.beforeItemStack?.typeId ?? event.itemStack?.typeId;
+    if (itemTypeId === SHUTTER_ROTATOR_TYPE_ID) return;
+
+    toggleShutter(event.block, event.player);
+});
+
+world.afterEvents.itemStartUseOn.subscribe((event) => {
+    if (
+        event.itemStack?.typeId !== SHUTTER_ROTATOR_TYPE_ID ||
+        event.block.typeId !== SHUTTER_TYPE_ID
+    ) {
+        return;
     }
+
+    rotateShutter(event.block, event.source);
 });
 
 world.afterEvents.playerBreakBlock.subscribe((event) => {

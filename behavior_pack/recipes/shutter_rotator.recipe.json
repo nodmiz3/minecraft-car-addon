@@ -1,0 +1,29 @@
+{
+    "format_version": "1.20.50",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "myname:shutter_rotator"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            " I ",
+            " R ",
+            " S "
+        ],
+        "key": {
+            "I": {
+                "item": "minecraft:iron_ingot"
+            },
+            "R": {
+                "item": "minecraft:redstone"
+            },
+            "S": {
+                "item": "minecraft:stick"
+            }
+        },
+        "result": {
+            "item": "myname:shutter_rotator",
+            "count": 1
+        }
+    }
+}

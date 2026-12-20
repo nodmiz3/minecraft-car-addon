@@ -1,5 +1,5 @@
 {
-    "format_version": "1.21.80",
+    "format_version": "1.26.40",
     "minecraft:block": {
         "description": {
             "identifier": "myname:shutter",
@@ -41,7 +41,11 @@
             "minecraft:destructible_by_explosion": {
                 "explosion_resistance": 6
             },
-            "minecraft:loot": "loot_tables/blocks/shutter.json"
+            "minecraft:loot": "loot_tables/blocks/shutter.json",
+            "minecraft:redstone_consumer": {
+                "min_power": 0
+            },
+            "myname:shutter_redstone": {}
         },
         "permutations": [
             {
